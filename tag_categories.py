@@ -70,6 +70,7 @@ def filter_tags(tags: list[DicomTag], query: str) -> list[DicomTag]:
         if q in t.keyword.lower()
         or q in t.tag_number.lower()
         or q in t.value.lower()
+        or q in t.name.lower()
     ]
 
 

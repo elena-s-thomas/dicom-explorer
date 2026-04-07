@@ -12,6 +12,7 @@ _PYDICOM_DATA_DIR = Path(pydicom.__file__).parent / "data" / "test_files"
 _SAMPLE_FILENAMES: dict[str, str] = {
     "CT (Small Sample)": "CT_small.dcm",
     "MRI (Small Sample)": "MR_small.dcm",
+    "CR / Chest X-Ray": "CR-MONO1-10-chest.dcm",
     "Ultrasound": "US-MONO2-8-8x-execho.dcm",
 }
 

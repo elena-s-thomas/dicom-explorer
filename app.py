@@ -10,7 +10,7 @@ import streamlit as st
 from conformance import check_conformance
 from dicom_parser import ParsedDicom, parse_dicom_file
 from sample_files import get_sample_files
-from tag_categories import UNCATEGORIZED_LABEL, categorize_tags, filter_tags, highlight_text
+from tag_categories import CATEGORY_TAGS, UNCATEGORIZED_LABEL, categorize_tags, filter_tags, highlight_text
 from tag_descriptions import get_tag_description
 
 st.set_page_config(
@@ -24,7 +24,7 @@ st.set_page_config(
 st.title("🏥 DICOM Metadata Explorer")
 st.markdown(
     "Upload a DICOM file to explore its metadata tags, organized by clinical category. "
-    "All processing happens on this server — no data is stored or transmitted."
+    "Files are processed in-memory and never stored or written to disk."
 )
 st.divider()
 
@@ -43,7 +43,7 @@ with col_upload:
     )
     if uploaded:
         try:
-            ds = pydicom.dcmread(io.BytesIO(uploaded.read()))
+            ds = pydicom.dcmread(io.BytesIO(uploaded.getvalue()))
             parsed = parse_dicom_file(ds)
             source_label = uploaded.name
         except Exception as exc:
@@ -101,7 +101,6 @@ with search_col:
     )
 
 with filter_col:
-    from tag_categories import CATEGORY_TAGS
     category_options = ["All Categories"] + list(CATEGORY_TAGS.keys()) + [UNCATEGORIZED_LABEL]
     category_filter = st.selectbox("Filter by category", category_options, label_visibility="collapsed")
 

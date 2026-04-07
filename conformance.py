@@ -68,6 +68,10 @@ def check_conformance(parsed: ParsedDicom) -> ConformanceSummary:
         if required not in present_keywords:
             warnings.append(f"Missing required tag: {required}")
 
+    # TransferSyntaxUID is in file_meta, not the main dataset tags
+    if not parsed.transfer_syntax_uid:
+        warnings.append("Missing required tag: TransferSyntaxUID")
+
     sop_class_name = SOP_CLASS_NAMES.get(parsed.sop_class_uid, parsed.sop_class_uid)
     transfer_syntax_name = TRANSFER_SYNTAX_NAMES.get(
         parsed.transfer_syntax_uid, parsed.transfer_syntax_uid

@@ -81,3 +81,13 @@ def test_parse_skips_sequences():
     result = parse_dicom_file(ds)
     keywords = [t.keyword for t in result.tags]
     assert "ReferencedStudySequence" not in keywords
+
+
+def test_parse_without_file_meta():
+    """Dataset without file_meta should not raise and should have empty transfer_syntax_uid."""
+    ds = Dataset()
+    ds.PatientName = "TEST^PATIENT"
+    ds.Modality = "CT"
+    result = parse_dicom_file(ds)
+    assert result.transfer_syntax_uid == ""
+    assert len(result.tags) > 0

@@ -81,3 +81,14 @@ def test_highlight_text_wraps_match():
 
 def test_highlight_text_empty_query_unchanged():
     assert highlight_text("PatientName", "") == "PatientName"
+
+
+def test_filter_tags_by_name():
+    tags = [DicomTag(keyword="PatientName", tag_number="(0010,0010)", name="Patient's Name", vr="PN", value="SMITH")]
+    result = filter_tags(tags, "patient's name")
+    assert len(result) == 1
+
+
+def test_highlight_text_case_insensitive_uppercase():
+    result = highlight_text("PatientName", "PATIENT")
+    assert "<mark>" in result.lower()

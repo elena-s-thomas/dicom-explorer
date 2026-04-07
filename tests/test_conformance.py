@@ -76,3 +76,10 @@ def test_total_tags_passed_through():
     parsed = make_parsed_dicom()
     result = check_conformance(parsed)
     assert result.total_tags == parsed.total_tags
+
+
+def test_warning_when_transfer_syntax_missing():
+    parsed = make_parsed_dicom(transfer_syntax_uid="")
+    result = check_conformance(parsed)
+    assert result.is_compliant is False
+    assert any("TransferSyntaxUID" in w for w in result.warnings)
